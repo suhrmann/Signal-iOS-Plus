@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 //
 
-import Intents
 import SignalServiceKit
 import UIKit
 
@@ -60,13 +59,5 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void,
     ) {
         lifecycleManager.didReceiveRemoteNotification(userInfo, completionHandler: completionHandler)
-    }
-
-    // MARK: - Siri / CarPlay (fork)
-
-    /// In-app intent handling (iOS 14+). Requires the intents to be listed
-    /// under `INIntentsSupported` in Signal-Info.plist.
-    func application(_ application: UIApplication, handlerFor intent: INIntent) -> Any? {
-        return lifecycleManager.handler(forSiriIntent: intent)
     }
 }

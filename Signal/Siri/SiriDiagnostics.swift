@@ -9,55 +9,40 @@ import SignalServiceKit
 
 /// Status and debug information for the Siri / CarPlay integration.
 ///
-/// The event log is a small ring buffer in `UserDefaults`, because Siri
-/// launches the app in the background and the console is often not attached.
-/// It never stores message content or names, only what happened.
+/// Siri requests are handled by the SignalSiri extension, whose console is
+/// rarely attached; its events go to `SiriEventLog`, shared via the App Group.
 enum SiriDiagnostics {
 
     // MARK: - Event log
 
-    private static let eventsKey = "SiriDiagnostics.events"
-    private static let maxEvents = 100
-    private static let lock = NSLock()
-
-    /// Logs to the console and appends to the in-app event log.
+    /// Logs to the console and to the event log shared with the SignalSiri extension.
     static func log(_ message: String) {
-        Logger.info("Siri: \(message)")
-        let entry = "\(timestampFormatter.string(from: Date()))  \(message)"
-        lock.lock()
-        defer { lock.unlock() }
-        var events = UserDefaults.standard.stringArray(forKey: eventsKey) ?? []
-        events.append(entry)
-        if events.count > maxEvents {
-            events.removeFirst(events.count - maxEvents)
-        }
-        UserDefaults.standard.set(events, forKey: eventsKey)
+        SiriEventLog.log(message)
     }
 
-    /// Newest first.
-    static var events: [String] {
-        lock.lock()
-        defer { lock.unlock() }
-        return (UserDefaults.standard.stringArray(forKey: eventsKey) ?? []).reversed()
-    }
+    /// Newest first; includes events from the SignalSiri extension.
+    static var events: [String] { SiriEventLog.events }
 
     static func clearEvents() {
-        lock.lock()
-        defer { lock.unlock() }
-        UserDefaults.standard.removeObject(forKey: eventsKey)
+        SiriEventLog.clear()
     }
-
-    private static let timestampFormatter: DateFormatter = {
-        let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "en_US_POSIX")
-        formatter.dateFormat = "dd.MM. HH:mm:ss"
-        return formatter
-    }()
 
     // MARK: - Siri authorization
 
     static var authorizationStatus: INSiriAuthorizationStatus {
         INPreferences.siriAuthorizationStatus()
+    }
+
+    /// Asks for Siri access once. Must run while the app is in the foreground.
+    @MainActor
+    static func requestSiriAuthorizationIfNeeded() {
+        guard INPreferences.siriAuthorizationStatus() == .notDetermined else {
+            return
+        }
+        log("requesting authorization")
+        INPreferences.requestSiriAuthorization { status in
+            SiriDiagnostics.log("authorization prompt answered: \(status.rawValue)")
+        }
     }
 
     static func displayName(for status: INSiriAuthorizationStatus) -> String {
@@ -72,8 +57,22 @@ enum SiriDiagnostics {
 
     // MARK: - Info.plist
 
+    /// Intents declared by the embedded SignalSiri extension.
     static var supportedIntents: [String] {
-        Bundle.main.object(forInfoDictionaryKey: "INIntentsSupported") as? [String] ?? []
+        guard
+            let url = Bundle.main.builtInPlugInsURL?.appendingPathComponent("SignalSiri.appex/Info.plist"),
+            let plist = NSDictionary(contentsOf: url) as? [String: Any],
+            let ext = plist["NSExtension"] as? [String: Any],
+            let attributes = ext["NSExtensionAttributes"] as? [String: Any]
+        else {
+            return []
+        }
+        return attributes["IntentsSupported"] as? [String] ?? []
+    }
+
+    static var isSiriExtensionEmbedded: Bool {
+        guard let url = Bundle.main.builtInPlugInsURL?.appendingPathComponent("SignalSiri.appex") else { return false }
+        return FileManager.default.fileExists(atPath: url.path)
     }
 
     /// Display name, spoken name and alternative names Siri listens for.

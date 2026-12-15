@@ -32,6 +32,7 @@ final class SiriDiagnosticsViewController: OWSTableViewController2 {
             value: "\(SiriDiagnostics.displayName(for: status)) (\(status.rawValue))",
         ))
         statusSection.add(.copyableItem(label: "Registered", value: SiriMessagingStore.isRegistered() ? "Yes" : "No"))
+        statusSection.add(.copyableItem(label: "SignalSiri extension", value: SiriDiagnostics.isSiriExtensionEmbedded ? "Embedded" : "Missing"))
         statusSection.add(.copyableItem(
             label: "Supported intents",
             value: SiriDiagnostics.supportedIntents.joined(separator: ", ").nilIfEmpty ?? "none",

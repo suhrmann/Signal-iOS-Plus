@@ -87,7 +87,7 @@ final class AppLifecycleManager: NSObject, UNUserNotificationCenterDelegate {
 
         // Fork: ask once for Siri access (needed for Siri/CarPlay messaging).
         appReadiness.runNowOrWhenAppDidBecomeReadySync {
-            SiriMessagingIntentHandler.requestSiriAuthorizationIfNeeded()
+            SiriDiagnostics.requestSiriAuthorizationIfNeeded()
         }
 
         // Clear all notifications whenever we become active.
@@ -1884,15 +1884,6 @@ final class AppLifecycleManager: NSObject, UNUserNotificationCenterDelegate {
             SSKEnvironment.shared.notificationPresenterRef.clearNotificationsForAppActivate()
             UIApplication.shared.applicationIconBadgeNumber = oldBadgeValue
         }
-    }
-
-    // MARK: - Siri / CarPlay (fork)
-
-    func handler(forSiriIntent intent: INIntent) -> Any? {
-        if didAppLaunchFail {
-            return nil
-        }
-        return SiriMessagingIntentHandler.handler(for: intent, appReadiness: appReadiness)
     }
 
     // MARK: - Handoff

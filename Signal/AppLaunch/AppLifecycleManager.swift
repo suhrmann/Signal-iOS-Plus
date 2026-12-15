@@ -1914,9 +1914,19 @@ final class AppLifecycleManager: NSObject, UNUserNotificationCenterDelegate {
                 owsFailDebug("Wrong type for intent: \(type(of: intent))")
                 return false
             }
-            guard let threadUniqueId = intent.conversationIdentifier else {
-                owsFailDebug("Missing threadUniqueId for intent")
-                return false
+            // Signal+ fork: Siri also opens the app with this activity when the
+            // SignalSiri extension answered `.failureRequiringAppLaunch`. Such an
+            // intent may name the chat only via the recipient's or group's
+            // identifier (both thread unique ids, set by the extension) and still
+            // carries the dictated text, which the app then sends.
+            let isSiriHandoff = intent.content?.isEmpty == false
+            guard
+                let threadUniqueId = intent.conversationIdentifier
+                    ?? intent.speakableGroupName?.vocabularyIdentifier
+                    ?? (intent.recipients?.count == 1 ? intent.recipients?.first?.customIdentifier : nil)
+            else {
+                SiriDiagnostics.log("handoff: no chat in intent, opening app only")
+                return true
             }
             appReadiness.runNowOrWhenAppDidBecomeReadySync {
                 let tsAccountManager = DependenciesBridge.shared.tsAccountManager
@@ -1928,6 +1938,16 @@ final class AppLifecycleManager: NSObject, UNUserNotificationCenterDelegate {
                     threadUniqueId: threadUniqueId,
                     animated: false,
                 )
+                if isSiriHandoff, let content = intent.content {
+                    Task {
+                        do {
+                            try await SiriMessagingStore.sendText(content, threadUniqueId: threadUniqueId)
+                            SiriDiagnostics.log("handoff: sent in app")
+                        } catch {
+                            SiriDiagnostics.log("handoff: send failed (\(error))")
+                        }
+                    }
+                }
             }
             return true
         case "INStartVideoCallIntent":

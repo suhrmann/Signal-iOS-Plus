@@ -7,5 +7,11 @@ GCC_TREAT_INCOMPATIBLE_POINTER_TYPE_WARNINGS_AS_ERRORS = YES
 GCC_TREAT_WARNINGS_AS_ERRORS = YES
 OTHER_SWIFT_FLAGS = $(inherited) -warnings-as-errors
 
+// Signing. Apple only provisions these for their owner, so set your own
+// team ID and bundle ID prefix in Config/User.xcconfig (gitignored, see
+// User.xcconfig.sample). Defaults are upstream Signal's values.
+DEVELOPMENT_TEAM = U68MSDN6DR
+SIGNAL_BUNDLEID_PREFIX = org.whispersystems
+
 // User-specific overrides
 #include? "User.xcconfig"

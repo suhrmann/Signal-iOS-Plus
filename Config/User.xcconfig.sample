@@ -10,3 +10,7 @@ OTHER_SWIFT_FLAGS = $(inherited) -no-warnings-as-errors
 // `RINGRTC_USE_FILE_BASED_CAMERA=1 xed Signal.xcworkspace`), and put a video
 // file at the below location
 // MAYBE_INPUT_VIDEO_PATH = SignalTests/Assets/input_video.mp4
+
+// Signing for your own device (required). Copy this file to User.xcconfig.
+// DEVELOPMENT_TEAM = ABCDE12345
+// SIGNAL_BUNDLEID_PREFIX = com.example

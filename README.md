@@ -1,3 +1,33 @@
+# Signal+
+
+Signal+ is an unofficial fork of [Signal iOS](https://github.com/signalapp/Signal-iOS) that adds Siri and CarPlay messaging. It is not affiliated with or endorsed by Signal Messenger, uses the regular Signal service and is meant for sideloading onto your own devices.
+
+## Siri & CarPlay
+
+- **Siri messaging** through a SiriKit Intents extension (`SignalSiri`): read new messages aloud, dictate replies and new messages to existing chats and groups, mark messages as read. For example: “Read my new messages in Signal Plus”, “Send a message to Alex with Signal Plus”.
+- **CarPlay** works through Siri. Listing Signal+ as a CarPlay app additionally requires the `com.apple.developer.carplay-communication` entitlement, which Apple grants on request.
+- **Settings → Siri & CarPlay** shows Siri access, example commands and the CarPlay entitlement status (English, German). Debug builds add diagnostics and a Siri event log under Settings → Internal.
+- Siri respects the notification content setting (name and/or message hidden).
+
+**Limitations**
+
+- No push notifications: Signal's servers only push to Signal's own builds. New messages arrive while the app runs, through background refresh, or when you ask Siri, which fetches before reading.
+- Siri requires a paid Apple Developer account; free teams can't enable SiriKit.
+- The Siri extension doesn't handle calls.
+
+**Building**
+
+Follow [BUILDING.md](BUILDING.md), then set your own team and bundle ID prefix in `Config/User.xcconfig` (gitignored, see `Config/User.xcconfig.sample`):
+
+```
+DEVELOPMENT_TEAM = ABCDE12345
+SIGNAL_BUNDLEID_PREFIX = com.example
+```
+
+Enable SiriKit for the app's App ID. iOS registers Siri extensions only on installation, so delete and reinstall the app after updating from a build without them.
+
+---
+
 # Signal iOS
 
 Signal is a free and open source messaging app for simple private communication with friends.

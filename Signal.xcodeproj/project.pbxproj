@@ -9,11 +9,10 @@
 /* Begin PBXBuildFile section */
 		07F59254C61C55544866602E /* WebRTC in Frameworks */ = {isa = PBXBuildFile; productRef = 6F1A4C201B105514D40AED85 /* WebRTC */; };
 		0D444649A74185022B77D89A /* SignalRingRTC in Frameworks */ = {isa = PBXBuildFile; productRef = 0064D116DC1B78A20DF4FEB3 /* SignalRingRTC */; };
+		0D611FBEE9F2FA166AFF9D6A /* SwiftProtobuf in Frameworks */ = {isa = PBXBuildFile; productRef = 631CB527307EDAA500EA5851 /* SwiftProtobuf */; };
 		13B0034DE05913DB4E5C86E1 /* SignalRingRTC in Frameworks */ = {isa = PBXBuildFile; productRef = 37783C088FC6563374668C3B /* SignalRingRTC */; };
 		342FFE8F27245851000AC89F /* SignalNSE.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 342FFE8827245850000AC89F /* SignalNSE.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		DE9D96CADBB9B457CEF14324 /* SignalSiri.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E1C360E3E420520864C11311 /* SignalSiri.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		342FFEA227245A07000AC89F /* Intents.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 45847E861E4283C30080EAB3 /* Intents.framework */; };
-		966B99E19EB28A4E79512C85 /* Intents.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 45847E861E4283C30080EAB3 /* Intents.framework */; };
 		347C37FF2526005800F3D941 /* CloudKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 347C37FE2526005800F3D941 /* CloudKit.framework */; };
 		34A954B2271A471300B05242 /* SignalUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 34A954A8271A471200B05242 /* SignalUI.framework */; };
 		34A954BD271A471300B05242 /* SignalUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 34A954A8271A471200B05242 /* SignalUI.framework */; };
@@ -27,13 +26,13 @@
 		45BD60821DE9547E00A8F436 /* Contacts.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 45BD60811DE9547E00A8F436 /* Contacts.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
 		4CC1ECF9211A47CE00CC13BE /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4CC1ECF8211A47CD00CC13BE /* StoreKit.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
 		527D6D321E488457677C4613 /* WebRTC in Frameworks */ = {isa = PBXBuildFile; productRef = F4A1F14CB746D6D1F42E1318 /* WebRTC */; };
+		52B2BDDBFC66009E298BC2AE /* LibSignalClient in Frameworks */ = {isa = PBXBuildFile; productRef = 4AEB006FD23EB0264F8596D2 /* LibSignalClient */; };
 		55D6843A871DDADB0C8C3B49 /* SignalRingRTC in Frameworks */ = {isa = PBXBuildFile; productRef = 9DD50945261BE0AAB490BEDC /* SignalRingRTC */; };
 		631759F830921F6000C98C98 /* LibSignalFfi in Frameworks */ = {isa = PBXBuildFile; productRef = 631759F730921F6000C98C98 /* LibSignalFfi */; };
 		631759FB30921FA700C98C98 /* LibSignalClient in Frameworks */ = {isa = PBXBuildFile; productRef = 631759FA30921FA700C98C98 /* LibSignalClient */; };
 		631759FD30921FBA00C98C98 /* LibSignalClient in Frameworks */ = {isa = PBXBuildFile; productRef = 631759FC30921FBA00C98C98 /* LibSignalClient */; };
 		631759FF30921FC400C98C98 /* LibSignalClient in Frameworks */ = {isa = PBXBuildFile; productRef = 631759FE30921FC400C98C98 /* LibSignalClient */; };
 		63175A0130921FCC00C98C98 /* LibSignalClient in Frameworks */ = {isa = PBXBuildFile; productRef = 63175A0030921FCC00C98C98 /* LibSignalClient */; };
-		52B2BDDBFC66009E298BC2AE /* LibSignalClient in Frameworks */ = {isa = PBXBuildFile; productRef = 4AEB006FD23EB0264F8596D2 /* LibSignalClient */; };
 		63175A0330921FD400C98C98 /* LibSignalClient in Frameworks */ = {isa = PBXBuildFile; productRef = 63175A0230921FD400C98C98 /* LibSignalClient */; };
 		63175A0530921FDE00C98C98 /* LibSignalClient in Frameworks */ = {isa = PBXBuildFile; productRef = 63175A0430921FDE00C98C98 /* LibSignalClient */; };
 		63175A0730921FE500C98C98 /* LibSignalClient in Frameworks */ = {isa = PBXBuildFile; productRef = 63175A0630921FE500C98C98 /* LibSignalClient */; };
@@ -44,13 +43,11 @@
 		631CB524307EDA8B00EA5851 /* SwiftProtobuf in Frameworks */ = {isa = PBXBuildFile; productRef = 631CB523307EDA8B00EA5851 /* SwiftProtobuf */; };
 		631CB526307EDA9900EA5851 /* SwiftProtobuf in Frameworks */ = {isa = PBXBuildFile; productRef = 631CB525307EDA9900EA5851 /* SwiftProtobuf */; };
 		631CB528307EDAA500EA5851 /* SwiftProtobuf in Frameworks */ = {isa = PBXBuildFile; productRef = 631CB527307EDAA500EA5851 /* SwiftProtobuf */; };
-		0D611FBEE9F2FA166AFF9D6A /* SwiftProtobuf in Frameworks */ = {isa = PBXBuildFile; productRef = 631CB527307EDAA500EA5851 /* SwiftProtobuf */; };
 		631CB52A307EDAAE00EA5851 /* SwiftProtobuf in Frameworks */ = {isa = PBXBuildFile; productRef = 631CB529307EDAAE00EA5851 /* SwiftProtobuf */; };
 		631CB52D307EDB0000EA5851 /* CocoaLumberjack in Frameworks */ = {isa = PBXBuildFile; productRef = 631CB52C307EDB0000EA5851 /* CocoaLumberjack */; };
 		631CB52F307EDB1400EA5851 /* CocoaLumberjack in Frameworks */ = {isa = PBXBuildFile; productRef = 631CB52E307EDB1400EA5851 /* CocoaLumberjack */; };
 		631CB531307EDB2400EA5851 /* CocoaLumberjack in Frameworks */ = {isa = PBXBuildFile; productRef = 631CB530307EDB2400EA5851 /* CocoaLumberjack */; };
 		631CB533307EDB2D00EA5851 /* CocoaLumberjack in Frameworks */ = {isa = PBXBuildFile; productRef = 631CB532307EDB2D00EA5851 /* CocoaLumberjack */; };
-		B37D669702AD6454D1DFFA92 /* CocoaLumberjack in Frameworks */ = {isa = PBXBuildFile; productRef = 631CB532307EDB2D00EA5851 /* CocoaLumberjack */; };
 		631CB535307EDB3500EA5851 /* CocoaLumberjack in Frameworks */ = {isa = PBXBuildFile; productRef = 631CB534307EDB3500EA5851 /* CocoaLumberjack */; };
 		631CB53D307FEE8E00EA5851 /* SwiftProtobuf in Frameworks */ = {isa = PBXBuildFile; productRef = 631CB53C307FEE8E00EA5851 /* SwiftProtobuf */; };
 		631CB53F307FEFD600EA5851 /* CocoaLumberjack in Frameworks */ = {isa = PBXBuildFile; productRef = 631CB53E307FEFD600EA5851 /* CocoaLumberjack */; };
@@ -63,7 +60,6 @@
 		636E636630893058008905CF /* MobileCoinCore in Frameworks */ = {isa = PBXBuildFile; productRef = 636E636530893058008905CF /* MobileCoinCore */; };
 		638C27C1308A51C100EE57E0 /* GRDB in Frameworks */ = {isa = PBXBuildFile; productRef = 638C27C0308A51C100EE57E0 /* GRDB */; };
 		638C27C3308A51D200EE57E0 /* GRDB in Frameworks */ = {isa = PBXBuildFile; productRef = 638C27C2308A51D200EE57E0 /* GRDB */; };
-		C4E780F9BBBF4EA0A169ADD4 /* GRDB in Frameworks */ = {isa = PBXBuildFile; productRef = 154452D33F8B30FBF50FF50F /* GRDB */; };
 		638C27C5308A51DD00EE57E0 /* GRDB in Frameworks */ = {isa = PBXBuildFile; productRef = 638C27C4308A51DD00EE57E0 /* GRDB */; };
 		638C27C7308A51E500EE57E0 /* GRDB in Frameworks */ = {isa = PBXBuildFile; productRef = 638C27C6308A51E500EE57E0 /* GRDB */; };
 		638C27C9308A51ED00EE57E0 /* GRDB in Frameworks */ = {isa = PBXBuildFile; productRef = 638C27C8308A51ED00EE57E0 /* GRDB */; };
@@ -83,14 +79,11 @@
 		63DC4544307E7D0300119464 /* SDWebImage in Frameworks */ = {isa = PBXBuildFile; productRef = 63DC4543307E7D0300119464 /* SDWebImage */; };
 		63DC4546307E7D0300119464 /* SDWebImageWebPCoder in Frameworks */ = {isa = PBXBuildFile; productRef = 63DC4545307E7D0300119464 /* SDWebImageWebPCoder */; };
 		63DC4548307E7D4E00119464 /* SDWebImage in Frameworks */ = {isa = PBXBuildFile; productRef = 63DC4547307E7D4E00119464 /* SDWebImage */; };
-		85646AC25A50BE9AB46E29D3 /* SDWebImage in Frameworks */ = {isa = PBXBuildFile; productRef = 63DC4547307E7D4E00119464 /* SDWebImage */; };
 		63DC454A307E7D4E00119464 /* SDWebImageWebPCoder in Frameworks */ = {isa = PBXBuildFile; productRef = 63DC4549307E7D4E00119464 /* SDWebImageWebPCoder */; };
-		E6ACF5A4653FB840AB3B8AD9 /* SDWebImageWebPCoder in Frameworks */ = {isa = PBXBuildFile; productRef = 63DC4549307E7D4E00119464 /* SDWebImageWebPCoder */; };
 		63DC454C307E7D6400119464 /* SDWebImage in Frameworks */ = {isa = PBXBuildFile; productRef = 63DC454B307E7D6400119464 /* SDWebImage */; };
 		63DC454E307E7D6400119464 /* SDWebImageWebPCoder in Frameworks */ = {isa = PBXBuildFile; productRef = 63DC454D307E7D6400119464 /* SDWebImageWebPCoder */; };
 		63DC4550307E7D7000119464 /* libwebp in Frameworks */ = {isa = PBXBuildFile; productRef = 63DC454F307E7D7000119464 /* libwebp */; };
 		63DC4552307E7D7700119464 /* libwebp in Frameworks */ = {isa = PBXBuildFile; productRef = 63DC4551307E7D7700119464 /* libwebp */; };
-		9A21AE8E35DB6DC6246B82A7 /* libwebp in Frameworks */ = {isa = PBXBuildFile; productRef = 63DC4551307E7D7700119464 /* libwebp */; };
 		63DC4554307E7D8700119464 /* libwebp in Frameworks */ = {isa = PBXBuildFile; productRef = 63DC4553307E7D8700119464 /* libwebp */; };
 		63DC4556307E7DBB00119464 /* SDWebImage in Frameworks */ = {isa = PBXBuildFile; productRef = 63DC4555307E7DBB00119464 /* SDWebImage */; };
 		63DC4558307E7DBB00119464 /* libwebp in Frameworks */ = {isa = PBXBuildFile; productRef = 63DC4557307E7DBB00119464 /* libwebp */; };
@@ -98,12 +91,15 @@
 		63DC455D307EA24D00119464 /* libPhoneNumber in Frameworks */ = {isa = PBXBuildFile; productRef = 63DC455C307EA24D00119464 /* libPhoneNumber */; };
 		63DC455F307EA31400119464 /* libPhoneNumber in Frameworks */ = {isa = PBXBuildFile; productRef = 63DC455E307EA31400119464 /* libPhoneNumber */; };
 		63DC4561307EA32800119464 /* libPhoneNumber in Frameworks */ = {isa = PBXBuildFile; productRef = 63DC4560307EA32800119464 /* libPhoneNumber */; };
-		79B0391BF4416980117FE376 /* libPhoneNumber in Frameworks */ = {isa = PBXBuildFile; productRef = 63DC4560307EA32800119464 /* libPhoneNumber */; };
 		63DC4563307EA45C00119464 /* libPhoneNumber in Frameworks */ = {isa = PBXBuildFile; productRef = 63DC4562307EA45C00119464 /* libPhoneNumber */; };
 		63DC4565307EA5DA00119464 /* libPhoneNumber in Frameworks */ = {isa = PBXBuildFile; productRef = 63DC4564307EA5DA00119464 /* libPhoneNumber */; };
 		63DC4567307EC00A00119464 /* blurhash in Frameworks */ = {isa = PBXBuildFile; productRef = 63DC4566307EC00A00119464 /* blurhash */; };
 		760D93AB27A0E28600F351AC /* CoreServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 760D93AA27A0E28600F351AC /* CoreServices.framework */; };
 		76C87F19181EFCE600C4ACAB /* MediaPlayer.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 76C87F18181EFCE600C4ACAB /* MediaPlayer.framework */; };
+		79B0391BF4416980117FE376 /* libPhoneNumber in Frameworks */ = {isa = PBXBuildFile; productRef = 63DC4560307EA32800119464 /* libPhoneNumber */; };
+		85646AC25A50BE9AB46E29D3 /* SDWebImage in Frameworks */ = {isa = PBXBuildFile; productRef = 63DC4547307E7D4E00119464 /* SDWebImage */; };
+		966B99E19EB28A4E79512C85 /* Intents.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 45847E861E4283C30080EAB3 /* Intents.framework */; };
+		9A21AE8E35DB6DC6246B82A7 /* libwebp in Frameworks */ = {isa = PBXBuildFile; productRef = 63DC4551307E7D7700119464 /* libwebp */; };
 		9C3FA005C549319E4E8E089C /* SignalRingRTC in Frameworks */ = {isa = PBXBuildFile; productRef = 220E4B3E3CC1B4F59371045A /* SignalRingRTC */; };
 		9D5EF8AE3649325969976795 /* SignalRingRTC in Frameworks */ = {isa = PBXBuildFile; productRef = 34EB270E53CAB27639FE7D82 /* SignalRingRTC */; };
 		A10FDF79184FB4BB007FF963 /* MediaPlayer.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 76C87F18181EFCE600C4ACAB /* MediaPlayer.framework */; };
@@ -113,6 +109,7 @@
 		A1A018521805C5E800A052A6 /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A11CD70C17FA230600A2D1B1 /* QuartzCore.framework */; };
 		A1A018531805C60D00A052A6 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D221A091169C9E5E00537ABF /* CoreGraphics.framework */; };
 		AC6377D9BE386E0C7ECB1507 /* SignalRingRTC in Frameworks */ = {isa = PBXBuildFile; productRef = 33BD72EA7E91D995F7205803 /* SignalRingRTC */; };
+		B37D669702AD6454D1DFFA92 /* CocoaLumberjack in Frameworks */ = {isa = PBXBuildFile; productRef = 631CB532307EDB2D00EA5851 /* CocoaLumberjack */; };
 		B3F9C5136E41C9001E63DF21 /* SignalRingRTC in Frameworks */ = {isa = PBXBuildFile; productRef = 085D7E0DBA593E27245EF4DB /* SignalRingRTC */; };
 		B60EDE041A05A01700D73516 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B60EDE031A05A01700D73516 /* AudioToolbox.framework */; };
 		B69CD25119773E79005CE69A /* XCTest.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B69CD25019773E79005CE69A /* XCTest.framework */; };
@@ -121,6 +118,7 @@
 		B9EB5ABD1884C002007CBB57 /* MessageUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B9EB5ABC1884C002007CBB57 /* MessageUI.framework */; };
 		C109A87A2FDC90630065225E /* WiFiAware.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C109A8792FDC90630065225E /* WiFiAware.framework */; };
 		C109A87C2FDC906F0065225E /* DeviceDiscoveryUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C109A87B2FDC906F0065225E /* DeviceDiscoveryUI.framework */; };
+		C4E780F9BBBF4EA0A169ADD4 /* GRDB in Frameworks */ = {isa = PBXBuildFile; productRef = 154452D33F8B30FBF50FF50F /* GRDB */; };
 		D202868116DBE0E7009068E9 /* CFNetwork.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D2AEACDB16C426DA00C364C0 /* CFNetwork.framework */; };
 		D202868216DBE0F4009068E9 /* SystemConfiguration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D2179CFD16BB0B480006F3AB /* SystemConfiguration.framework */; };
 		D202868316DBE0FC009068E9 /* CoreTelephony.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D2179CFB16BB0B3A0006F3AB /* CoreTelephony.framework */; };
@@ -134,7 +132,9 @@
 		D221A0E8169DFFC500537ABF /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D221A0E7169DFFC500537ABF /* AVFoundation.framework */; };
 		D24B5BD5169F568C00681372 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D24B5BD4169F568C00681372 /* AudioToolbox.framework */; };
 		D2AEACDC16C426DA00C364C0 /* CFNetwork.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D2AEACDB16C426DA00C364C0 /* CFNetwork.framework */; };
+		DE9D96CADBB9B457CEF14324 /* SignalSiri.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E1C360E3E420520864C11311 /* SignalSiri.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		E1368CBE18A1C36B00109378 /* MessageUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B9EB5ABC1884C002007CBB57 /* MessageUI.framework */; };
+		E6ACF5A4653FB840AB3B8AD9 /* SDWebImageWebPCoder in Frameworks */ = {isa = PBXBuildFile; productRef = 63DC4549307E7D4E00119464 /* SDWebImageWebPCoder */; };
 		E89806325E61AF66B93F902A /* SignalMessageBackupTests in Frameworks */ = {isa = PBXBuildFile; productRef = F51E5093CA28750A1A691909 /* SignalMessageBackupTests */; };
 		ED0DCCF3A307EB06A9352222 /* SignalRingRTC in Frameworks */ = {isa = PBXBuildFile; productRef = 2D0111921182D8AB2A063FC6 /* SignalRingRTC */; };
 		F0A8BD2131524F207FD82D8B /* SignalRingRTC in Frameworks */ = {isa = PBXBuildFile; productRef = A213A668C51E4A2CCC1B4AA7 /* SignalRingRTC */; };
@@ -151,13 +151,6 @@
 			proxyType = 1;
 			remoteGlobalIDString = 342FFE8727245850000AC89F;
 			remoteInfo = SignalNSE;
-		};
-		E287608A8271E0BDDA8AFA61 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = D221A080169C9E5E00537ABF /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 87E30A2549AB90534F83B299;
-			remoteInfo = SignalSiri;
 		};
 		34A954B3271A471300B05242 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -215,13 +208,6 @@
 			remoteGlobalIDString = F9C5C896289451B900548EEE;
 			remoteInfo = SignalServiceKit;
 		};
-		DD4DD36FF0EA495811EB5ECF /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = D221A080169C9E5E00537ABF /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = F9C5C896289451B900548EEE;
-			remoteInfo = SignalServiceKit;
-		};
 		7254656D2BA0401E00EABFD2 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = D221A080169C9E5E00537ABF /* Project object */;
@@ -235,6 +221,20 @@
 			proxyType = 1;
 			remoteGlobalIDString = D221A088169C9E5E00537ABF;
 			remoteInfo = Signal;
+		};
+		DD4DD36FF0EA495811EB5ECF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D221A080169C9E5E00537ABF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F9C5C896289451B900548EEE;
+			remoteInfo = SignalServiceKit;
+		};
+		E287608A8271E0BDDA8AFA61 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D221A080169C9E5E00537ABF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 87E30A2549AB90534F83B299;
+			remoteInfo = SignalSiri;
 		};
 		F9C5C8A0289451B900548EEE /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -292,7 +292,6 @@
 		05EA61432CC943D200B16D4E /* Project-Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Project-Release.xcconfig"; sourceTree = "<group>"; };
 		05EA61442CC943DD00B16D4E /* Project.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Project.xcconfig; sourceTree = "<group>"; };
 		342FFE8827245850000AC89F /* SignalNSE.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SignalNSE.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		E1C360E3E420520864C11311 /* SignalSiri.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SignalSiri.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		347C37FE2526005800F3D941 /* CloudKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CloudKit.framework; path = System/Library/Frameworks/CloudKit.framework; sourceTree = SDKROOT; };
 		34A954A8271A471200B05242 /* SignalUI.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = SignalUI.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		34A954B1271A471300B05242 /* SignalUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SignalUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -332,6 +331,7 @@
 		D24B5BD4169F568C00681372 /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = ../../../../../../System/Library/Frameworks/AudioToolbox.framework; sourceTree = "<group>"; };
 		D2AEACDB16C426DA00C364C0 /* CFNetwork.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CFNetwork.framework; path = System/Library/Frameworks/CFNetwork.framework; sourceTree = SDKROOT; };
 		E1A0AD8B16E13FDD0071E604 /* CoreFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreFoundation.framework; path = System/Library/Frameworks/CoreFoundation.framework; sourceTree = SDKROOT; };
+		E1C360E3E420520864C11311 /* SignalSiri.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SignalSiri.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		F9C5C897289451B900548EEE /* SignalServiceKit.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = SignalServiceKit.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		F9C5C89E289451B900548EEE /* SignalServiceKitTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SignalServiceKitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		FC3BD9871A30A790005B96BB /* Social.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Social.framework; path = System/Library/Frameworks/Social.framework; sourceTree = SDKROOT; };
@@ -339,6 +339,13 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		03E778B70884F641C93B3555 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 87E30A2549AB90534F83B299 /* SignalSiri */;
+		};
 		6302A1B9309A208500A1B1E7 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
@@ -495,16 +502,10 @@
 			);
 			target = 342FFE8727245850000AC89F /* SignalNSE */;
 		};
-		03E778B70884F641C93B3555 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Info.plist,
-			);
-			target = 87E30A2549AB90534F83B299 /* SignalSiri */;
-		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		18186793E11CDF57C971C022 /* SignalSiri */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (03E778B70884F641C93B3555 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = SignalSiri; sourceTree = "<group>"; };
 		63029C9A309A207900A1B1E7 /* SignalServiceKit */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (6302A1B9309A208500A1B1E7 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = SignalServiceKit; sourceTree = "<group>"; };
 		63326BB0309B7B9B004E3366 /* SignalUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = SignalUITests; sourceTree = "<group>"; };
 		63326D26309B8084004E3366 /* SignalUI */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (63326E46309B8085004E3366 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = SignalUI; sourceTree = "<group>"; };
@@ -512,28 +513,10 @@
 		636DBFAB309BB43900001B36 /* Signal */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (636DC371309BB43A00001B36 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, 636DC372309BB43A00001B36 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, 636DC373309BB43A00001B36 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, 636DC374309BB43A00001B36 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Signal; sourceTree = "<group>"; };
 		636DF458309B8C5D00001B36 /* SignalShareExtension */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (636DF462309B8C5E00001B36 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = SignalShareExtension; sourceTree = "<group>"; };
 		636DF46C309B8C6E00001B36 /* SignalNSE */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (636DF474309B8C6F00001B36 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = SignalNSE; sourceTree = "<group>"; };
-		18186793E11CDF57C971C022 /* SignalSiri */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (03E778B70884F641C93B3555 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = SignalSiri; sourceTree = "<group>"; };
 		63BE98463098ECA900F23D7A /* SignalServiceKitTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {"Fixtures/test-png.png" = compiled; }; explicitFolders = (); path = SignalServiceKitTests; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		342FFE8527245850000AC89F /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				631CB533307EDB2D00EA5851 /* CocoaLumberjack in Frameworks */,
-				638C27C3308A51D200EE57E0 /* GRDB in Frameworks */,
-				342FFEA227245A07000AC89F /* Intents.framework in Frameworks */,
-				63DC4561307EA32800119464 /* libPhoneNumber in Frameworks */,
-				63175A0130921FCC00C98C98 /* LibSignalClient in Frameworks */,
-				63DC4552307E7D7700119464 /* libwebp in Frameworks */,
-				63DC4548307E7D4E00119464 /* SDWebImage in Frameworks */,
-				63DC454A307E7D4E00119464 /* SDWebImageWebPCoder in Frameworks */,
-				9C3FA005C549319E4E8E089C /* SignalRingRTC in Frameworks */,
-				631CB528307EDAA500EA5851 /* SwiftProtobuf in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		03CE88081FE68DCCD508324D /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -548,6 +531,23 @@
 				E6ACF5A4653FB840AB3B8AD9 /* SDWebImageWebPCoder in Frameworks */,
 				9D5EF8AE3649325969976795 /* SignalRingRTC in Frameworks */,
 				0D611FBEE9F2FA166AFF9D6A /* SwiftProtobuf in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		342FFE8527245850000AC89F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				631CB533307EDB2D00EA5851 /* CocoaLumberjack in Frameworks */,
+				638C27C3308A51D200EE57E0 /* GRDB in Frameworks */,
+				342FFEA227245A07000AC89F /* Intents.framework in Frameworks */,
+				63DC4561307EA32800119464 /* libPhoneNumber in Frameworks */,
+				63175A0130921FCC00C98C98 /* LibSignalClient in Frameworks */,
+				63DC4552307E7D7700119464 /* libwebp in Frameworks */,
+				63DC4548307E7D4E00119464 /* SDWebImage in Frameworks */,
+				63DC454A307E7D4E00119464 /* SDWebImageWebPCoder in Frameworks */,
+				9C3FA005C549319E4E8E089C /* SignalRingRTC in Frameworks */,
+				631CB528307EDAA500EA5851 /* SwiftProtobuf in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -848,32 +848,6 @@
 			productReference = 342FFE8827245850000AC89F /* SignalNSE.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
-		87E30A2549AB90534F83B299 /* SignalSiri */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = F7D99D7A49FFD981A6AE9FEB /* Build configuration list for PBXNativeTarget "SignalSiri" */;
-			buildPhases = (
-				D4AA64808E5EF684893917E5 /* Sources */,
-				03CE88081FE68DCCD508324D /* Frameworks */,
-				9E0C7007B40DDB8D4B30A38D /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				F1B5C8DDD1B59AEEAAE59CDC /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				18186793E11CDF57C971C022 /* SignalSiri */,
-			);
-			name = SignalSiri;
-			packageProductDependencies = (
-				154452D33F8B30FBF50FF50F /* GRDB */,
-				4AEB006FD23EB0264F8596D2 /* LibSignalClient */,
-				34EB270E53CAB27639FE7D82 /* SignalRingRTC */,
-			);
-			productName = SignalSiri;
-			productReference = E1C360E3E420520864C11311 /* SignalSiri.appex */;
-			productType = "com.apple.product-type.app-extension";
-		};
 		34A954A7271A471200B05242 /* SignalUI */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 34A954C7271A471300B05242 /* Build configuration list for PBXNativeTarget "SignalUI" */;
@@ -953,6 +927,32 @@
 			);
 			productName = SignalShareExtension;
 			productReference = 453518681FC635DD00210559 /* SignalShareExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		87E30A2549AB90534F83B299 /* SignalSiri */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F7D99D7A49FFD981A6AE9FEB /* Build configuration list for PBXNativeTarget "SignalSiri" */;
+			buildPhases = (
+				D4AA64808E5EF684893917E5 /* Sources */,
+				03CE88081FE68DCCD508324D /* Frameworks */,
+				9E0C7007B40DDB8D4B30A38D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F1B5C8DDD1B59AEEAAE59CDC /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				18186793E11CDF57C971C022 /* SignalSiri */,
+			);
+			name = SignalSiri;
+			packageProductDependencies = (
+				154452D33F8B30FBF50FF50F /* GRDB */,
+				4AEB006FD23EB0264F8596D2 /* LibSignalClient */,
+				34EB270E53CAB27639FE7D82 /* SignalRingRTC */,
+			);
+			productName = SignalSiri;
+			productReference = E1C360E3E420520864C11311 /* SignalSiri.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
 		D221A088169C9E5E00537ABF /* Signal+ */ = {
@@ -1091,9 +1091,6 @@
 					342FFE8727245850000AC89F = {
 						CreatedOnToolsVersion = 13.0;
 					};
-					87E30A2549AB90534F83B299 = {
-						CreatedOnToolsVersion = 27.0;
-					};
 					34A954A7271A471200B05242 = {
 						CreatedOnToolsVersion = 13.0;
 					};
@@ -1119,6 +1116,9 @@
 								enabled = 0;
 							};
 						};
+					};
+					87E30A2549AB90534F83B299 = {
+						CreatedOnToolsVersion = 27.0;
 					};
 					D221A088169C9E5E00537ABF = {
 						LastSwiftMigration = 2600;
@@ -1267,13 +1267,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		9E0C7007B40DDB8D4B30A38D /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		34A954A6271A471200B05242 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -1289,6 +1282,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		453518661FC635DD00210559 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9E0C7007B40DDB8D4B30A38D /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -1351,13 +1351,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		D4AA64808E5EF684893917E5 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		34A954A4271A471200B05242 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -1393,6 +1386,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		D4AA64808E5EF684893917E5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		F9C5C893289451B900548EEE /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -1414,11 +1414,6 @@
 			isa = PBXTargetDependency;
 			target = 342FFE8727245850000AC89F /* SignalNSE */;
 			targetProxy = 342FFE8D27245851000AC89F /* PBXContainerItemProxy */;
-		};
-		6BA82F25733D6290BC9315F1 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 87E30A2549AB90534F83B299 /* SignalSiri */;
-			targetProxy = E287608A8271E0BDDA8AFA61 /* PBXContainerItemProxy */;
 		};
 		34A954B4271A471300B05242 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -1445,6 +1440,11 @@
 			target = 453518671FC635DD00210559 /* SignalShareExtension */;
 			targetProxy = 453518701FC635DD00210559 /* PBXContainerItemProxy */;
 		};
+		6BA82F25733D6290BC9315F1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 87E30A2549AB90534F83B299 /* SignalSiri */;
+			targetProxy = E287608A8271E0BDDA8AFA61 /* PBXContainerItemProxy */;
+		};
 		725465682BA03FF800EABFD2 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = F9C5C896289451B900548EEE /* SignalServiceKit */;
@@ -1460,11 +1460,6 @@
 			target = F9C5C896289451B900548EEE /* SignalServiceKit */;
 			targetProxy = 7254656B2BA0401700EABFD2 /* PBXContainerItemProxy */;
 		};
-		F1B5C8DDD1B59AEEAAE59CDC /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = F9C5C896289451B900548EEE /* SignalServiceKit */;
-			targetProxy = DD4DD36FF0EA495811EB5ECF /* PBXContainerItemProxy */;
-		};
 		7254656E2BA0401E00EABFD2 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = F9C5C896289451B900548EEE /* SignalServiceKit */;
@@ -1474,6 +1469,11 @@
 			isa = PBXTargetDependency;
 			target = D221A088169C9E5E00537ABF /* Signal+ */;
 			targetProxy = B6AFCEBA19A93DA60098CFCB /* PBXContainerItemProxy */;
+		};
+		F1B5C8DDD1B59AEEAAE59CDC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F9C5C896289451B900548EEE /* SignalServiceKit */;
+			targetProxy = DD4DD36FF0EA495811EB5ECF /* PBXContainerItemProxy */;
 		};
 		F9C5C8A1289451B900548EEE /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -1526,39 +1526,6 @@
 			};
 			name = Debug;
 		};
-		71E1AC67FE977F04534496B6 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CODE_SIGN_ENTITLEMENTS = SignalSiri/SignalSiri.entitlements;
-				COPY_PHASE_STRIP = NO;
-				DEBUG_INFORMATION_FORMAT = dwarf;
-				GCC_C_LANGUAGE_STANDARD = gnu11;
-				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_OPTIMIZATION_LEVEL = 0;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				INFOPLIST_FILE = SignalSiri/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = SignalSiri;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(SIGNAL_BUNDLEID_PREFIX).signal.SignalSiri";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SKIP_INSTALL = YES;
-				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
-		};
 		342FFE9227245852000AC89F /* App Store Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -1604,61 +1571,6 @@
 					"@executable_path/../../Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "$(SIGNAL_BUNDLEID_PREFIX).signal.SignalNSE";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				SWIFT_COMPILATION_MODE = wholemodule;
-				SWIFT_OPTIMIZATION_LEVEL = "-O";
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VALIDATE_PRODUCT = YES;
-			};
-			name = "App Store Release";
-		};
-		592EE73FE2574D861F85D4F3 /* App Store Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_ENTITLEMENTS = "SignalSiri/SignalSiri.entitlements";
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				ENABLE_NS_ASSERTIONS = NO;
-				GCC_C_LANGUAGE_STANDARD = gnu11;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
-				INFOPLIST_FILE = SignalSiri/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = SignalSiri;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(SIGNAL_BUNDLEID_PREFIX).signal.SignalSiri";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -1724,61 +1636,6 @@
 			};
 			name = Profiling;
 		};
-		57A8A00096AE7C61467AF34D /* Profiling */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_ENTITLEMENTS = SignalSiri/SignalSiri.entitlements;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				ENABLE_NS_ASSERTIONS = NO;
-				GCC_C_LANGUAGE_STANDARD = gnu11;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
-				INFOPLIST_FILE = SignalSiri/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = SignalSiri;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(SIGNAL_BUNDLEID_PREFIX).signal.SignalSiri";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				SWIFT_COMPILATION_MODE = wholemodule;
-				SWIFT_OPTIMIZATION_LEVEL = "-O";
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Profiling;
-		};
 		342FFE9427245852000AC89F /* Testable Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -1824,61 +1681,6 @@
 					"@executable_path/../../Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "$(SIGNAL_BUNDLEID_PREFIX).signal.SignalNSE";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				SWIFT_COMPILATION_MODE = wholemodule;
-				SWIFT_OPTIMIZATION_LEVEL = "-O";
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VALIDATE_PRODUCT = YES;
-			};
-			name = "Testable Release";
-		};
-		A4A9243B82E7EBAAC1E28436 /* Testable Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_ENTITLEMENTS = SignalSiri/SignalSiri.entitlements;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				ENABLE_NS_ASSERTIONS = NO;
-				GCC_C_LANGUAGE_STANDARD = gnu11;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
-				INFOPLIST_FILE = SignalSiri/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = SignalSiri;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(SIGNAL_BUNDLEID_PREFIX).signal.SignalSiri";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -2672,6 +2474,149 @@
 			};
 			name = "Testable Release";
 		};
+		57A8A00096AE7C61467AF34D /* Profiling */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_ENTITLEMENTS = SignalSiri/SignalSiri.entitlements;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_FILE = SignalSiri/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = SignalSiri;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SIGNAL_BUNDLEID_PREFIX).signal.SignalSiri";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Profiling;
+		};
+		592EE73FE2574D861F85D4F3 /* App Store Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_ENTITLEMENTS = SignalSiri/SignalSiri.entitlements;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_FILE = SignalSiri/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = SignalSiri;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SIGNAL_BUNDLEID_PREFIX).signal.SignalSiri";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = "App Store Release";
+		};
+		71E1AC67FE977F04534496B6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_ENTITLEMENTS = SignalSiri/SignalSiri.entitlements;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				INFOPLIST_FILE = SignalSiri/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = SignalSiri;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SIGNAL_BUNDLEID_PREFIX).signal.SignalSiri";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 		88238EA724EAD2FD00F28079 /* Profiling */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 05EA61432CC943D200B16D4E /* Project-Release.xcconfig */;
@@ -2920,6 +2865,61 @@
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Profiling;
+		};
+		A4A9243B82E7EBAAC1E28436 /* Testable Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_ENTITLEMENTS = SignalSiri/SignalSiri.entitlements;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_FILE = SignalSiri/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = SignalSiri;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SIGNAL_BUNDLEID_PREFIX).signal.SignalSiri";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = "Testable Release";
 		};
 		D221A0BA169C9E5F00537ABF /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -3690,17 +3690,6 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = "App Store Release";
 		};
-		F7D99D7A49FFD981A6AE9FEB /* Build configuration list for PBXNativeTarget "SignalSiri" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				71E1AC67FE977F04534496B6 /* Debug */,
-				592EE73FE2574D861F85D4F3 /* App Store Release */,
-				57A8A00096AE7C61467AF34D /* Profiling */,
-				A4A9243B82E7EBAAC1E28436 /* Testable Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = "App Store Release";
-		};
 		34A954C7271A471300B05242 /* Build configuration list for PBXNativeTarget "SignalUI" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -3763,6 +3752,17 @@
 				D221A0C1169C9E5F00537ABF /* App Store Release */,
 				88238EA924EAD2FD00F28079 /* Profiling */,
 				4C10B17C23176CEB0099396B /* Testable Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = "App Store Release";
+		};
+		F7D99D7A49FFD981A6AE9FEB /* Build configuration list for PBXNativeTarget "SignalSiri" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				71E1AC67FE977F04534496B6 /* Debug */,
+				592EE73FE2574D861F85D4F3 /* App Store Release */,
+				57A8A00096AE7C61467AF34D /* Profiling */,
+				A4A9243B82E7EBAAC1E28436 /* Testable Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = "App Store Release";
@@ -3933,12 +3933,12 @@
 			package = 7B851A5C216FD130C3E4EE2E /* XCRemoteSwiftPackageReference "ringrtc" */;
 			productName = SignalRingRTC;
 		};
-		220E4B3E3CC1B4F59371045A /* SignalRingRTC */ = {
+		154452D33F8B30FBF50FF50F /* GRDB */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 7B851A5C216FD130C3E4EE2E /* XCRemoteSwiftPackageReference "ringrtc" */;
-			productName = SignalRingRTC;
+			package = 638C27BF308A51C100EE57E0 /* XCRemoteSwiftPackageReference "GRDB" */;
+			productName = GRDB;
 		};
-		34EB270E53CAB27639FE7D82 /* SignalRingRTC */ = {
+		220E4B3E3CC1B4F59371045A /* SignalRingRTC */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 7B851A5C216FD130C3E4EE2E /* XCRemoteSwiftPackageReference "ringrtc" */;
 			productName = SignalRingRTC;
@@ -3953,10 +3953,20 @@
 			package = 7B851A5C216FD130C3E4EE2E /* XCRemoteSwiftPackageReference "ringrtc" */;
 			productName = SignalRingRTC;
 		};
+		34EB270E53CAB27639FE7D82 /* SignalRingRTC */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7B851A5C216FD130C3E4EE2E /* XCRemoteSwiftPackageReference "ringrtc" */;
+			productName = SignalRingRTC;
+		};
 		37783C088FC6563374668C3B /* SignalRingRTC */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 7B851A5C216FD130C3E4EE2E /* XCRemoteSwiftPackageReference "ringrtc" */;
 			productName = SignalRingRTC;
+		};
+		4AEB006FD23EB0264F8596D2 /* LibSignalClient */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 631759F930921FA700C98C98 /* XCRemoteSwiftPackageReference "libsignal" */;
+			productName = LibSignalClient;
 		};
 		631759F730921F6000C98C98 /* LibSignalFfi */ = {
 			isa = XCSwiftPackageProductDependency;
@@ -3978,11 +3988,6 @@
 			productName = LibSignalClient;
 		};
 		63175A0030921FCC00C98C98 /* LibSignalClient */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 631759F930921FA700C98C98 /* XCRemoteSwiftPackageReference "libsignal" */;
-			productName = LibSignalClient;
-		};
-		4AEB006FD23EB0264F8596D2 /* LibSignalClient */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 631759F930921FA700C98C98 /* XCRemoteSwiftPackageReference "libsignal" */;
 			productName = LibSignalClient;
@@ -4118,11 +4123,6 @@
 			productName = GRDB;
 		};
 		638C27C2308A51D200EE57E0 /* GRDB */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 638C27BF308A51C100EE57E0 /* XCRemoteSwiftPackageReference "GRDB" */;
-			productName = GRDB;
-		};
-		154452D33F8B30FBF50FF50F /* GRDB */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 638C27BF308A51C100EE57E0 /* XCRemoteSwiftPackageReference "GRDB" */;
 			productName = GRDB;

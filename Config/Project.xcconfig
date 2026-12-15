@@ -9,8 +9,9 @@ OTHER_SWIFT_FLAGS = $(inherited) -warnings-as-errors
 
 // Signing. Apple only provisions these for their owner, so set your own
 // team ID and bundle ID prefix in Config/User.xcconfig (gitignored, see
-// User.xcconfig.sample). Defaults are upstream Signal's values.
-DEVELOPMENT_TEAM = U68MSDN6DR
+// User.xcconfig.sample). No default team: with Signal's team as default,
+// Xcode wrote it into the project file, overriding User.xcconfig.
+DEVELOPMENT_TEAM =
 SIGNAL_BUNDLEID_PREFIX = org.whispersystems
 
 // User-specific overrides

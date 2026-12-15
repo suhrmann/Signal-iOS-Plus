@@ -270,7 +270,8 @@ public enum SiriMessagingStore {
     // MARK: - Sending
 
     /// Sends a plain text message. Same pipeline as "Reply" on a notification
-    /// (`NotificationActionHandler.reply`), minus the quote.
+    /// (`NotificationActionHandler.reply`), minus the quote. In an extension,
+    /// call it inside `withServerConnection`.
     public static func sendText(_ text: String, threadUniqueId: String) async throws {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { throw SendError.emptyText }
@@ -324,6 +325,32 @@ public enum SiriMessagingStore {
             SSKEnvironment.shared.notificationPresenterRef.notifyUserOfFailedSend(inThread: thread)
             throw error
         }
+    }
+
+    // MARK: - Server connection
+
+    /// Runs `body` with the server connection held open, then closes it and
+    /// **waits** until it is closed.
+    ///
+    /// Extensions don't keep a connection open: without one, a send waits for
+    /// a socket that never opens and lands in the retry loop (the share
+    /// extension requests one for the same reason). Waiting for the disconnect
+    /// matters just as much: iOS suspends the extension as soon as Siri has its
+    /// answer, and a suspended process still holding the connection lock
+    /// blocks the main app's connection until iOS kills it (slow app launch).
+    /// The NSE does the same in `BackgroundMessageFetcher.stopAndWaitBeforeSuspending`.
+    public static func withServerConnection<T>(_ body: () async throws -> T) async throws -> T {
+        let chatConnectionManager = DependenciesBridge.shared.chatConnectionManager
+        let connectionTokens = chatConnectionManager.requestConnections()
+        let result: Result<T, Error>
+        do {
+            result = .success(try await body())
+        } catch {
+            result = .failure(error)
+        }
+        connectionTokens.forEach { $0.releaseConnection() }
+        await chatConnectionManager.waitForDisconnectIfClosed()
+        return try result.get()
     }
 
     // MARK: - Helpers

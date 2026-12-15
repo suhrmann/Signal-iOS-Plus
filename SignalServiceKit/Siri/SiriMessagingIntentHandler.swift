@@ -206,20 +206,22 @@ extension SiriMessagingIntentHandler: INSendMessageIntentHandling {
         }
 
         do {
-            try await SiriMessagingStore.sendText(content, threadUniqueId: conversation.threadUniqueId)
+            try await SiriMessagingStore.withServerConnection {
+                try await SiriMessagingStore.sendText(content, threadUniqueId: conversation.threadUniqueId)
+
+                // Replying implies the user heard the chat; clear it like the
+                // notification "Reply" action does.
+                let unread = SiriMessagingStore.unreadMessages(
+                    threadUniqueIds: [conversation.threadUniqueId],
+                    limit: Int.max,
+                )
+                if !unread.isEmpty {
+                    await SiriMessagingStore.markAsRead(messageUniqueIds: unread.map(\.messageUniqueId))
+                }
+            }
         } catch {
             SiriEventLog.log("send: failed (\(error))")
             return INSendMessageIntentResponse(code: .failure, userActivity: nil)
-        }
-
-        // Replying implies the user heard the chat; clear it like the
-        // notification "Reply" action does.
-        let unread = SiriMessagingStore.unreadMessages(
-            threadUniqueIds: [conversation.threadUniqueId],
-            limit: Int.max,
-        )
-        if !unread.isEmpty {
-            await SiriMessagingStore.markAsRead(messageUniqueIds: unread.map(\.messageUniqueId))
         }
 
         SiriEventLog.log("send: success")
@@ -332,7 +334,10 @@ extension SiriMessagingIntentHandler: INSetMessageAttributeIntentHandling {
         guard let identifiers = intent.identifiers, !identifiers.isEmpty else {
             return INSetMessageAttributeIntentResponse(code: .failureMessageNotFound, userActivity: nil)
         }
-        let resolved = await SiriMessagingStore.markAsRead(messageUniqueIds: identifiers)
+        // Read receipts go out over the connection; close it cleanly afterwards.
+        let resolved = (try? await SiriMessagingStore.withServerConnection {
+            await SiriMessagingStore.markAsRead(messageUniqueIds: identifiers)
+        }) ?? 0
         SiriEventLog.log("mark read: \(identifiers.count) id(s), \(resolved) chat(s)")
         return INSetMessageAttributeIntentResponse(
             code: resolved > 0 ? .success : .failureMessageNotFound,

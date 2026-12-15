@@ -22,6 +22,11 @@ final class SiriExtensionEnvironment {
     @MainActor private var finalContinuation: AppSetup.FinalContinuation?
     @MainActor private var isSettingUpDatabase = false
     @MainActor private var setupWaiters: [CheckedContinuation<Void, Never>] = []
+    @MainActor private var lastRefresh: Date?
+
+    /// One Siri command calls `prepare()` several times (resolve, then handle).
+    /// Reloading caches each time costs seconds, so refresh at most this often.
+    private static let refreshInterval: TimeInterval = 15
 
     /// Brings up logging and the database (first call only), then refreshes
     /// caches and local identifiers so changes made by the main app are seen.
@@ -50,7 +55,12 @@ final class SiriExtensionEnvironment {
         guard let finalContinuation else {
             return false
         }
-        // Re-warm the caches each time to pick up changes made by the main app.
+        if appReadiness.isAppReady, let lastRefresh, -lastRefresh.timeIntervalSinceNow < Self.refreshInterval {
+            return true
+        }
+        lastRefresh = Date()
+
+        // Re-warm the caches to pick up changes made by the main app.
         finalContinuation.runLaunchTasksIfNeededAndReloadCaches()
         switch finalContinuation.setUpLocalIdentifiers(
             willResumeInProgressRegistration: false,

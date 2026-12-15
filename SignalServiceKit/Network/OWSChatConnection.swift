@@ -937,7 +937,9 @@ class OWSAuthConnectionUsingLibSignal: OWSChatConnectionUsingLibSignal<Authentic
         switch appContext.type {
         case .share: priority = 1
         case .main: priority = 2
-        case .nse: priority = 3
+        // Signal+ fork: the Siri extension also runs as `.nse`, but a user is
+        // waiting on it, so it may take the connection like the share extension.
+        case .nse: priority = Bundle.main.bundleIdentifier?.hasSuffix(".SignalSiri") == true ? 1 : 3
         }
         let priorityCount = 3
         self.connectionLock = ConnectionLock(filePath: appContext.appSharedDataDirectoryPath().appendingPathComponent("chat-connection.lock"), priority: priority, of: priorityCount)

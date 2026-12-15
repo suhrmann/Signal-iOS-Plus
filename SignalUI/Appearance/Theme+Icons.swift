@@ -19,6 +19,7 @@ public enum ThemeIcon: UInt {
     case settingsHelp
     case settingsInvite
     case settingsAdvanced
+    case settingsSiriCarPlay
 
     case donateManageSubscription
     case donateBadges
@@ -242,6 +243,8 @@ public extension Theme {
             return "invite"
         case .settingsAdvanced:
             return "internal"
+        case .settingsSiriCarPlay:
+            return "car-settings"
         // Donate
         case .donateManageSubscription:
             return "person"

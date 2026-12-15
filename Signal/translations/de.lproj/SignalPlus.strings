@@ -1,0 +1,24 @@
+/* Signal+ fork: Siri & CarPlay settings. Not part of upstream Signal. */
+
+"SIGNALPLUS_SIRI_CARPLAY_TITLE" = "Siri & CarPlay";
+"SIGNALPLUS_SIRI_ACCESS" = "Siri-Zugriff";
+"SIGNALPLUS_SIRI_ALLOW_ACCESS" = "Siri-Zugriff erlauben";
+"SIGNALPLUS_SIRI_OPEN_IOS_SETTINGS" = "iOS-Einstellungen öffnen";
+"SIGNALPLUS_SIRI_STATUS_ALLOWED" = "Erlaubt";
+"SIGNALPLUS_SIRI_STATUS_DENIED" = "Abgelehnt";
+"SIGNALPLUS_SIRI_STATUS_RESTRICTED" = "Eingeschränkt";
+"SIGNALPLUS_SIRI_STATUS_NOT_DETERMINED" = "Noch nicht gefragt";
+"SIGNALPLUS_SIRI_CARPLAY_UNKNOWN" = "Unbekannt";
+"SIGNALPLUS_SIRI_FOOTER_NAMES" = "Siri reagiert auf: %@.";
+"SIGNALPLUS_SIRI_FOOTER_EXAMPLES" = "Zum Beispiel:";
+"SIGNALPLUS_SIRI_COMMAND_READ" = "„Lies meine neuen Nachrichten in %@ vor“";
+"SIGNALPLUS_SIRI_COMMAND_SEND" = "„Schreibe <Name> mit %@: …“";
+"SIGNALPLUS_SIRI_COMMAND_REPLY" = "„Antworten“, direkt nachdem Siri eine Nachricht vorgelesen hat";
+"SIGNALPLUS_SIRI_FOOTER_EXISTING_CHATS" = "Siri findet nur Personen und Gruppen, mit denen du bereits einen Chat hast.";
+"SIGNALPLUS_SIRI_READING_HEADER" = "Vorlesen";
+"SIGNALPLUS_SIRI_READING_NOTIFICATION_CONTENT" = "Mitteilungsinhalt";
+"SIGNALPLUS_SIRI_READING_FOOTER" = "Siri richtet sich nach dieser Einstellung: Absender und Nachricht werden nur vorgelesen, wenn Mitteilungen sie anzeigen. Signals Bildschirmsperre gilt nicht für Siri, die Sperre deines iPhones schon.";
+"SIGNALPLUS_CARPLAY_ENTITLEMENT" = "CarPlay-Berechtigung";
+"SIGNALPLUS_CARPLAY_ENTITLEMENT_GRANTED" = "Erteilt";
+"SIGNALPLUS_CARPLAY_ENTITLEMENT_NOT_GRANTED" = "Nicht erteilt";
+"SIGNALPLUS_CARPLAY_FOOTER" = "Im Auto funktioniert Signal+ über Siri. Damit Signal+ in CarPlay erscheint, ist die CarPlay-Kommunikationsberechtigung nötig, die Apple auf Antrag vergibt.\nNeue Nachrichten werden nicht automatisch angesagt: Dieser Build erhält keine Push-Mitteilungen. Siri ruft neue Nachrichten ab, wenn du fragst.";

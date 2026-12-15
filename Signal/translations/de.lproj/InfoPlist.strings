@@ -7,3 +7,4 @@ NSMicrophoneUsageDescription = "Für Anrufe und zum Aufnehmen von Sprachnachrich
 NSPhotoLibraryAddUsageDescription = "Signal speichert Fotos in deiner Fotogalerie.";
 NSPhotoLibraryUsageDescription = "Du kannst die Fotos, die du mit Signal versenden möchtest, aus deiner Fotogalerie auswählen.";
 NSLocalNetworkUsageDescription = "Signal verwendet das lokale Netzwerk, um dein Konto direkt auf ein neues Mobiltelefon zu übertragen. Es wird nur dann verwendet, wenn du eine Übertragung auf ein neues Gerät startest.";
+NSSiriUsageDescription = "Siri kann dir neue Nachrichten vorlesen und diktierte Nachrichten senden, auch in CarPlay.";

@@ -58,6 +58,12 @@ class InternalSettingsViewController: OWSTableViewController2 {
 #endif
 
         debugSection.add(.disclosureItem(
+            withText: "Siri & CarPlay",
+            actionBlock: { [weak self] in
+                self?.navigationController?.pushViewController(SiriDiagnosticsViewController(), animated: true)
+            },
+        ))
+        debugSection.add(.disclosureItem(
             withText: "Remote Configs",
             actionBlock: { [weak self] in
                 let vc = FlagsViewController()

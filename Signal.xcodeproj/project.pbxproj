@@ -390,7 +390,7 @@
 			membershipExceptions = (
 				Assets/input_video.mp4,
 			);
-			target = D221A088169C9E5E00537ABF /* Signal */;
+			target = D221A088169C9E5E00537ABF /* Signal+ */;
 		};
 		636D14AD309BA0DE00001B36 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
@@ -411,7 +411,7 @@
 				"Sounds/messageReceivedSounds/make-quiet.sh",
 				translations/TRANSLATIONS.md,
 			);
-			target = D221A088169C9E5E00537ABF /* Signal */;
+			target = D221A088169C9E5E00537ABF /* Signal+ */;
 		};
 		636DC372309BB43A00001B36 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
@@ -875,9 +875,9 @@
 			productReference = 453518681FC635DD00210559 /* SignalShareExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
-		D221A088169C9E5E00537ABF /* Signal */ = {
+		D221A088169C9E5E00537ABF /* Signal+ */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = D221A0BC169C9E5F00537ABF /* Build configuration list for PBXNativeTarget "Signal" */;
+			buildConfigurationList = D221A0BC169C9E5F00537ABF /* Build configuration list for PBXNativeTarget "Signal+" */;
 			buildPhases = (
 				D221A085169C9E5E00537ABF /* Sources */,
 				D221A086169C9E5E00537ABF /* Frameworks */,
@@ -897,7 +897,7 @@
 			fileSystemSynchronizedGroups = (
 				636DBFAB309BB43900001B36 /* Signal */,
 			);
-			name = Signal;
+			name = "Signal+";
 			packageProductDependencies = (
 				638C27C0308A51C100EE57E0 /* GRDB */,
 				63DAB299308A59AD00764C31 /* SQLCipher */,
@@ -1162,7 +1162,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				D221A088169C9E5E00537ABF /* Signal */,
+				D221A088169C9E5E00537ABF /* Signal+ */,
 				D221A0A9169C9E5F00537ABF /* SignalTests */,
 				453518671FC635DD00210559 /* SignalShareExtension */,
 				342FFE8727245850000AC89F /* SignalNSE */,
@@ -1323,7 +1323,7 @@
 		};
 		34A954B6271A471300B05242 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = D221A088169C9E5E00537ABF /* Signal */;
+			target = D221A088169C9E5E00537ABF /* Signal+ */;
 			targetProxy = 34A954B5271A471300B05242 /* PBXContainerItemProxy */;
 		};
 		34A954BC271A471300B05242 /* PBXTargetDependency */ = {
@@ -1363,7 +1363,7 @@
 		};
 		B6AFCEBB19A93DA60098CFCB /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = D221A088169C9E5E00537ABF /* Signal */;
+			target = D221A088169C9E5E00537ABF /* Signal+ */;
 			targetProxy = B6AFCEBA19A93DA60098CFCB /* PBXContainerItemProxy */;
 		};
 		F9C5C8A1289451B900548EEE /* PBXTargetDependency */ = {
@@ -1373,7 +1373,7 @@
 		};
 		F9C5C8A3289451B900548EEE /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = D221A088169C9E5E00537ABF /* Signal */;
+			target = D221A088169C9E5E00537ABF /* Signal+ */;
 			targetProxy = F9C5C8A2289451B900548EEE /* PBXContainerItemProxy */;
 		};
 		F9C5C8A9289451B900548EEE /* PBXTargetDependency */ = {
@@ -3427,7 +3427,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = "App Store Release";
 		};
-		D221A0BC169C9E5F00537ABF /* Build configuration list for PBXNativeTarget "Signal" */ = {
+		D221A0BC169C9E5F00537ABF /* Build configuration list for PBXNativeTarget "Signal+" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				D221A0BD169C9E5F00537ABF /* Debug */,

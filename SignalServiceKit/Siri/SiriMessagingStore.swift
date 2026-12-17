@@ -4,6 +4,7 @@
 //
 
 import Foundation
+import LibSignalClient
 
 /// Data access for the Siri / CarPlay messaging intents.
 ///
@@ -61,59 +62,78 @@ public enum SiriMessagingStore {
         }
     }
 
-    /// Finds 1:1 conversations for a person handed to us by Siri.
-    ///
-    /// Order of attempts:
+    /// Finds the chat for a person Siri hands us by identifier, without guessing
+    /// from names:
     /// 1. `customIdentifier` set by us earlier (= thread unique id).
     /// 2. Handle that is a Signal service id (we donate those for
     ///    phone-number-less contacts).
     /// 3. Handle that parses as a phone number (from the system Contacts).
-    /// 4. Display name match against existing chats.
-    public static func findConversations(
-        customIdentifier: String?,
-        handle: String?,
-        displayName: String?,
-    ) -> [Conversation] {
-        SSKEnvironment.shared.databaseStorageRef.read { tx -> [Conversation] in
+    public static func identifyConversation(customIdentifier: String?, handle: String?) -> Conversation? {
+        SSKEnvironment.shared.databaseStorageRef.read { tx -> Conversation? in
             if
                 let customIdentifier,
                 let thread = TSThread.fetchViaCache(uniqueId: customIdentifier, transaction: tx),
                 let conversation = makeConversation(thread: thread, tx: tx)
             {
-                return [conversation]
+                return conversation
             }
 
-            if let handle = handle?.trimmingCharacters(in: .whitespacesAndNewlines).nilIfEmpty {
-                let serviceIdAddress = SignalServiceAddress.legacyAddress(serviceIdString: handle, phoneNumber: nil)
+            guard let handle = handle?.trimmingCharacters(in: .whitespacesAndNewlines).nilIfEmpty else {
+                return nil
+            }
+            // Siri also hands us phone numbers and email addresses from Contacts:
+            // parse first, building an address from a non-service-id string asserts.
+            if
+                let serviceId = try? ServiceId.parseFrom(serviceIdString: handle),
+                let thread = ContactThreadFinder().contactThread(for: SignalServiceAddress(serviceId), tx: tx),
+                let conversation = makeConversation(thread: thread, tx: tx)
+            {
+                return conversation
+            }
+            if let phoneNumber = SSKEnvironment.shared.phoneNumberUtilRef.parsePhoneNumber(userSpecifiedText: handle) {
+                let phoneAddress = SignalServiceAddress.legacyAddress(serviceIdString: nil, phoneNumber: phoneNumber.e164)
                 if
-                    serviceIdAddress.isValid,
-                    let thread = ContactThreadFinder().contactThread(for: serviceIdAddress, tx: tx),
+                    let thread = ContactThreadFinder().contactThread(for: phoneAddress, tx: tx),
                     let conversation = makeConversation(thread: thread, tx: tx)
                 {
-                    return [conversation]
-                }
-
-                if let phoneNumber = SSKEnvironment.shared.phoneNumberUtilRef.parsePhoneNumber(userSpecifiedText: handle) {
-                    let phoneAddress = SignalServiceAddress.legacyAddress(serviceIdString: nil, phoneNumber: phoneNumber.e164)
-                    if
-                        let thread = ContactThreadFinder().contactThread(for: phoneAddress, tx: tx),
-                        let conversation = makeConversation(thread: thread, tx: tx)
-                    {
-                        return [conversation]
-                    }
+                    return conversation
                 }
             }
-
-            guard let displayName = displayName?.nilIfEmpty else {
-                return []
-            }
-            return matchConversations(byName: displayName, groupsOnly: false, tx: tx)
+            return nil
         }
     }
 
-    public static func findGroupConversations(named name: String) -> [Conversation] {
-        SSKEnvironment.shared.databaseStorageRef.read { tx -> [Conversation] in
-            matchConversations(byName: name, groupsOnly: true, tx: tx)
+    public struct ConversationMatch: Sendable {
+        public let conversation: Conversation
+        public let quality: SiriRecipientMatcher.Quality
+    }
+
+    /// Chats whose name matches any of `names`, best matches only, most recent
+    /// chat first. Archived chats come after all others.
+    public static func searchConversations(names: [String], groupsOnly: Bool) -> [ConversationMatch] {
+        guard names.contains(where: { !SiriRecipientMatcher.normalize($0).isEmpty }) else { return [] }
+        return SSKEnvironment.shared.databaseStorageRef.read { tx -> [ConversationMatch] in
+            let finder = ThreadFinder()
+            let threadIds = (finder.visibleInboxThreadUniqueIds(transaction: tx)
+                + finder.visibleArchivedThreadUniqueIds(transaction: tx))
+                .prefix(maxThreadsToScanForNames)
+
+            var conversations = [String: Conversation]()
+            var candidates = [(id: String, names: [String])]()
+            for threadUniqueId in threadIds {
+                guard
+                    let thread = TSThread.fetchViaCache(uniqueId: threadUniqueId, transaction: tx),
+                    let conversation = makeConversation(thread: thread, tx: tx),
+                    !groupsOnly || conversation.isGroup
+                else {
+                    continue
+                }
+                conversations[threadUniqueId] = conversation
+                candidates.append((threadUniqueId, [conversation.displayName]))
+            }
+            return SiriRecipientMatcher.bestMatches(queries: names, candidates: candidates).compactMap { match in
+                conversations[match.id].map { ConversationMatch(conversation: $0, quality: match.quality) }
+            }
         }
     }
 
@@ -372,45 +392,5 @@ public enum SiriMessagingStore {
             // Story threads, release notes, …
             return nil
         }
-    }
-
-    private static func normalize(_ string: String) -> String {
-        string
-            .folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: nil)
-            .trimmingCharacters(in: .whitespacesAndNewlines)
-    }
-
-    /// Exact (normalized) name matches win; otherwise every word of the query
-    /// must be a prefix of some word of the chat name ("max" → "Max Mustermann").
-    private static func matchConversations(byName query: String, groupsOnly: Bool, tx: DBReadTransaction) -> [Conversation] {
-        let normalizedQuery = normalize(query)
-        guard !normalizedQuery.isEmpty else { return [] }
-        let queryWords = normalizedQuery.split(whereSeparator: \.isWhitespace)
-
-        var exact = [Conversation]()
-        var partial = [Conversation]()
-        let threadIds = ThreadFinder().visibleInboxThreadUniqueIds(transaction: tx).prefix(maxThreadsToScanForNames)
-        for threadUniqueId in threadIds {
-            guard
-                let thread = TSThread.fetchViaCache(uniqueId: threadUniqueId, transaction: tx),
-                let conversation = makeConversation(thread: thread, tx: tx),
-                !groupsOnly || conversation.isGroup
-            else {
-                continue
-            }
-            let normalizedName = normalize(conversation.displayName)
-            if normalizedName == normalizedQuery {
-                exact.append(conversation)
-                continue
-            }
-            let nameWords = normalizedName.split(whereSeparator: \.isWhitespace)
-            let allWordsMatch = queryWords.allSatisfy { queryWord in
-                nameWords.contains { $0.hasPrefix(queryWord) }
-            }
-            if allWordsMatch {
-                partial.append(conversation)
-            }
-        }
-        return exact.isEmpty ? partial : exact
     }
 }

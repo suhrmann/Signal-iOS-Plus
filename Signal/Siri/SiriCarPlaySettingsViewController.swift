@@ -45,6 +45,7 @@ final class SiriCarPlaySettingsViewController: OWSTableViewController2 {
     private func updateTableContents() {
         let contents = OWSTableContents()
         contents.add(buildSiriSection())
+        contents.add(buildUnclearNamesSection())
         contents.add(buildReadingSection())
         contents.add(buildCarPlaySection())
         self.contents = contents
@@ -99,6 +100,32 @@ final class SiriCarPlaySettingsViewController: OWSTableViewController2 {
                 "Siri only finds people and groups you already have a chat with.",
             ),
         ].joined(separator: "\n")
+        return section
+    }
+
+    private func buildUnclearNamesSection() -> OWSTableSection {
+        let section = OWSTableSection()
+        section.headerTitle = Self.localized("SIRI_UNCLEAR_NAMES_HEADER", "When a Name Fits Several Chats")
+
+        let current = SiriPreferences.ambiguityPolicy
+        for policy in SiriRecipientMatcher.AmbiguityPolicy.allCases {
+            section.add(OWSTableItem(
+                text: Self.displayName(for: policy),
+                actionBlock: { [weak self] in
+                    SiriPreferences.ambiguityPolicy = policy
+                    SiriDiagnostics.log("unclear names policy set to \(policy.rawValue)")
+                    self?.updateTableContents()
+                },
+                accessoryType: policy == current ? .checkmark : .none,
+            ))
+        }
+
+        section.footerTitle = Self.localized(
+            "SIRI_UNCLEAR_NAMES_FOOTER",
+            "For example “Max” when you have chats with Max Mustermann and Max Müller. "
+                + "“Most recent” is the chat with the latest message. If you say no, Siri lists the other chats. "
+                + "Siri always checks back when it may have misheard a name.",
+        )
         return section
     }
 
@@ -158,6 +185,14 @@ final class SiriCarPlaySettingsViewController: OWSTableViewController2 {
         case .restricted: localized("SIRI_STATUS_RESTRICTED", "Restricted")
         case .notDetermined: localized("SIRI_STATUS_NOT_DETERMINED", "Not Asked Yet")
         @unknown default: localized("SIRI_CARPLAY_UNKNOWN", "Unknown")
+        }
+    }
+
+    private static func displayName(for policy: SiriRecipientMatcher.AmbiguityPolicy) -> String {
+        switch policy {
+        case .askWhichOne: localized("SIRI_UNCLEAR_NAMES_ASK", "Ask Which Chat")
+        case .confirmMostRecent: localized("SIRI_UNCLEAR_NAMES_CONFIRM_RECENT", "Suggest Most Recent Chat")
+        case .useMostRecent: localized("SIRI_UNCLEAR_NAMES_USE_RECENT", "Use Most Recent Chat")
         }
     }
 

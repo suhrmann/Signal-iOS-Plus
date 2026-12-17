@@ -22,3 +22,8 @@
 "SIGNALPLUS_CARPLAY_ENTITLEMENT_GRANTED" = "Erteilt";
 "SIGNALPLUS_CARPLAY_ENTITLEMENT_NOT_GRANTED" = "Nicht erteilt";
 "SIGNALPLUS_CARPLAY_FOOTER" = "Im Auto funktioniert Signal+ über Siri. Damit Signal+ in CarPlay erscheint, ist die CarPlay-Kommunikationsberechtigung nötig, die Apple auf Antrag vergibt.\nNeue Nachrichten werden nicht automatisch angesagt: Dieser Build erhält keine Push-Mitteilungen. Siri ruft neue Nachrichten ab, wenn du fragst.";
+"SIGNALPLUS_SIRI_UNCLEAR_NAMES_HEADER" = "Wenn ein Name zu mehreren Chats passt";
+"SIGNALPLUS_SIRI_UNCLEAR_NAMES_ASK" = "Nachfragen, welcher Chat";
+"SIGNALPLUS_SIRI_UNCLEAR_NAMES_CONFIRM_RECENT" = "Neuesten Chat vorschlagen";
+"SIGNALPLUS_SIRI_UNCLEAR_NAMES_USE_RECENT" = "Neuesten Chat verwenden";
+"SIGNALPLUS_SIRI_UNCLEAR_NAMES_FOOTER" = "Zum Beispiel „Max“, wenn du Chats mit Max Mustermann und Max Müller hast. „Neuester“ ist der Chat mit der letzten Nachricht. Sagst du Nein, nennt Siri die anderen Chats. Siri fragt immer nach, wenn sie einen Namen falsch verstanden haben könnte.";

@@ -87,12 +87,124 @@ public final class SiriMessagingIntentHandler: NSObject {
         guard let recipients = intent.recipients, recipients.count == 1, let recipient = recipients.first else {
             return nil
         }
-        let matches = SiriMessagingStore.findConversations(
-            customIdentifier: recipient.customIdentifier,
-            handle: recipient.personHandle?.value,
-            displayName: recipient.displayName,
+        // Resolution hands back our own INPerson, so this is normally a direct hit.
+        let matches = Self.matches(for: recipient)
+        return matches.count == 1 ? matches.first?.conversation : nil
+    }
+
+    // MARK: - Recipient lookup
+
+    /// The person Siri heard and, when Siri's own contact lookup found several
+    /// people for the name, its candidates.
+    private static func people(for person: INPerson) -> [INPerson] {
+        [person] + (person.siriMatches ?? [])
+    }
+
+    /// Names to search for: what was said and full contact names first; given
+    /// names and nicknames only if those find nothing ("Max" for a contact
+    /// "Max Mustermann" whose chat is named "Maxi").
+    private static func spokenNames(for people: [INPerson]) -> (primary: [String], fallback: [String]) {
+        let formatter = PersonNameComponentsFormatter()
+        var primary = [String]()
+        var fallback = [String]()
+        for person in people {
+            primary.append(person.displayName)
+            if let components = person.nameComponents {
+                primary.append(formatter.string(from: components))
+                fallback.append(contentsOf: [components.givenName, components.nickname].compactMap { $0 })
+            }
+        }
+        let unique: ([String]) -> [String] = { names in
+            var seen = Set<String>()
+            return names.filter { name in
+                let key = SiriRecipientMatcher.normalize(name)
+                return !key.isEmpty && seen.insert(key).inserted
+            }
+        }
+        return (unique(primary), unique(fallback))
+    }
+
+    /// Key for the dialog state: the name as spoken.
+    private static func dialogKey(for person: INPerson) -> String {
+        person.displayName
+    }
+
+    /// Chats for a person from Siri, best first.
+    ///
+    /// Identifiers (our own, Signal service ids, phone numbers from Contacts)
+    /// win over names. Siri's candidate contacts count as identified too.
+    private static func matches(for person: INPerson) -> [SiriMessagingStore.ConversationMatch] {
+        let people = people(for: person)
+        var identified = [SiriMessagingStore.ConversationMatch]()
+        for candidate in people {
+            guard
+                let conversation = SiriMessagingStore.identifyConversation(
+                    customIdentifier: candidate.customIdentifier,
+                    handle: candidate.personHandle?.value,
+                ),
+                !identified.contains(where: { $0.conversation == conversation })
+            else {
+                continue
+            }
+            identified.append(SiriMessagingStore.ConversationMatch(conversation: conversation, quality: .exact))
+        }
+        if !identified.isEmpty {
+            return identified
+        }
+
+        let names = spokenNames(for: people)
+        let matches = SiriMessagingStore.searchConversations(names: names.primary, groupsOnly: false)
+        if !matches.isEmpty || names.fallback.isEmpty {
+            return matches
+        }
+        return SiriMessagingStore.searchConversations(names: names.fallback, groupsOnly: false)
+    }
+
+    /// Applies the user's preference for unclear names, taking earlier answers
+    /// in this Siri dialog into account.
+    private static func decide(
+        matches: [SiriMessagingStore.ConversationMatch],
+        dialogKey: String,
+        what: String,
+    ) -> SiriRecipientMatcher.Decision<String> {
+        let state = SiriRecipientDialogState.shared
+        let prior = state.priorAnswers(for: dialogKey)
+        let decision = SiriRecipientMatcher.decide(
+            matches: matches.map { SiriRecipientMatcher.Match(id: $0.conversation.threadUniqueId, quality: $0.quality) },
+            policy: SiriPreferences.ambiguityPolicy,
+            declined: prior.declined,
+            alreadyAskedAgain: prior.alreadyAskedAgain,
         )
-        return matches.count == 1 ? matches.first : nil
+        state.record(decision, for: dialogKey)
+        // Counts and kinds only: the event log never contains names.
+        let quality = matches.first.map { "\($0.quality)" } ?? "-"
+        SiriEventLog.log(
+            "resolve \(what): \(matches.count) match(es) (\(quality)), declined \(prior.declined.count), "
+                + "policy \(SiriPreferences.ambiguityPolicy.rawValue) → \(Self.describe(decision))",
+        )
+        return decision
+    }
+
+    private static func describe(_ decision: SiriRecipientMatcher.Decision<String>) -> String {
+        switch decision {
+        case .resolved: "resolved"
+        case .confirm: "confirm"
+        case .choose(let ids): "choose from \(ids.count)"
+        case .askAgain: "ask again"
+        case .notFound: "not found"
+        }
+    }
+
+    private static func conversations(
+        for decision: SiriRecipientMatcher.Decision<String>,
+        in matches: [SiriMessagingStore.ConversationMatch],
+    ) -> [SiriMessagingStore.Conversation] {
+        let ids: [String] = switch decision {
+        case .resolved(let id), .confirm(let id): [id]
+        case .choose(let ids): ids
+        case .askAgain, .notFound: []
+        }
+        return ids.compactMap { id in matches.first { $0.conversation.threadUniqueId == id }?.conversation }
     }
 }
 
@@ -143,19 +255,31 @@ extension SiriMessagingIntentHandler: INSendMessageIntentHandling {
             return recipients.map { _ in .unsupported() }
         }
 
-        let matches = SiriMessagingStore.findConversations(
-            customIdentifier: recipient.customIdentifier,
-            handle: recipient.personHandle?.value,
-            displayName: recipient.displayName,
-        )
-        SiriEventLog.log("resolve recipients: \(matches.count) matching chat(s)")
-        switch matches.count {
-        case 0:
+        // Our own person from an earlier step of this dialog (picked from a
+        // list or confirmed): settled, no questions.
+        if
+            let customIdentifier = recipient.customIdentifier,
+            let conversation = SiriMessagingStore.identifyConversation(customIdentifier: customIdentifier, handle: nil)
+        {
+            SiriEventLog.log("resolve recipients: chosen chat")
+            SiriRecipientDialogState.shared.reset()
+            return [.success(with: Self.person(for: conversation))]
+        }
+
+        let matches = Self.matches(for: recipient)
+        let decision = Self.decide(matches: matches, dialogKey: Self.dialogKey(for: recipient), what: "recipients")
+        let people = Self.conversations(for: decision, in: matches).map(Self.person(for:))
+        switch decision {
+        case .resolved:
+            return [.success(with: people[0])]
+        case .confirm:
+            return [.confirmationRequired(with: people[0])]
+        case .choose:
+            return [.disambiguation(with: people)]
+        case .askAgain:
+            return [.needsValue()]
+        case .notFound:
             return [.unsupported(forReason: .noAccount)]
-        case 1:
-            return [.success(with: Self.person(for: matches[0]))]
-        default:
-            return [.disambiguation(with: matches.map(Self.person(for:)))]
         }
     }
 
@@ -168,20 +292,27 @@ extension SiriMessagingIntentHandler: INSendMessageIntentHandling {
             return .success(with: groupName)
         }
         if let groupId = groupName.vocabularyIdentifier, SiriMessagingStore.conversation(threadUniqueId: groupId) != nil {
+            SiriRecipientDialogState.shared.reset()
             return .success(with: groupName)
         }
 
         guard await prepare() else {
             return .unsupported()
         }
-        let matches = SiriMessagingStore.findGroupConversations(named: groupName.spokenPhrase)
-        switch matches.count {
-        case 0:
+        let matches = SiriMessagingStore.searchConversations(names: [groupName.spokenPhrase], groupsOnly: true)
+        let decision = Self.decide(matches: matches, dialogKey: groupName.spokenPhrase, what: "group")
+        let names = Self.conversations(for: decision, in: matches).map(Self.speakableGroupName(for:))
+        switch decision {
+        case .resolved:
+            return .success(with: names[0])
+        case .confirm:
+            return .confirmationRequired(with: names[0])
+        case .choose:
+            return .disambiguation(with: names)
+        case .askAgain:
+            return .needsValue()
+        case .notFound:
             return .unsupported()
-        case 1:
-            return .success(with: Self.speakableGroupName(for: matches[0]))
-        default:
-            return .disambiguation(with: matches.map(Self.speakableGroupName(for:)))
         }
     }
 
@@ -248,12 +379,9 @@ extension SiriMessagingIntentHandler: INSearchForMessagesIntentHandling {
         } else if let senders = intent.senders, !senders.isEmpty {
             var ids = [String]()
             for sender in senders {
-                let matches = SiriMessagingStore.findConversations(
-                    customIdentifier: sender.customIdentifier,
-                    handle: sender.personHandle?.value,
-                    displayName: sender.displayName,
-                )
-                ids.append(contentsOf: matches.map(\.threadUniqueId).filter { !ids.contains($0) })
+                // Reading is harmless: read every chat that fits instead of asking.
+                let matches = Self.matches(for: sender).map(\.conversation.threadUniqueId)
+                ids.append(contentsOf: matches.filter { !ids.contains($0) })
             }
             threadUniqueIds = ids
         } else if let groupNames = intent.speakableGroupNames, !groupNames.isEmpty {
@@ -262,8 +390,8 @@ extension SiriMessagingIntentHandler: INSearchForMessagesIntentHandling {
                 if let groupId = groupName.vocabularyIdentifier {
                     ids.append(groupId)
                 } else {
-                    let matches = SiriMessagingStore.findGroupConversations(named: groupName.spokenPhrase)
-                    ids.append(contentsOf: matches.map(\.threadUniqueId))
+                    let matches = SiriMessagingStore.searchConversations(names: [groupName.spokenPhrase], groupsOnly: true)
+                    ids.append(contentsOf: matches.map(\.conversation.threadUniqueId))
                 }
             }
             threadUniqueIds = ids

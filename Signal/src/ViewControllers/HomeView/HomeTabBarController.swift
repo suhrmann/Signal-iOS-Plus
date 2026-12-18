@@ -244,13 +244,31 @@ class HomeTabBarController: UITabBarController, UINavigationControllerDelegate, 
         NotificationCenter.default.addObserver(self, selector: #selector(didEnterForeground), name: .OWSApplicationWillEnterForeground, object: nil)
     }
 
+    private var isWaitingToSetUpTabs = false
+
+    override func viewIsAppearing(_ animated: Bool) {
+        super.viewIsAppearing(animated)
+        if isWaitingToSetUpTabs {
+            setUpTabs()
+        }
+    }
+
     /// Set up the home tabs.
     ///
     /// - Important: must be called only once this controller has a window. If
     /// called before, UIKit may not account for the floating tab bar, which can
     /// cover elements (e.g., nav bars) in the tabs' views.
     func setUpTabs() {
-        owsAssertDebug(view.window != nil, "Setting up tabs before being added to a window!")
+        // Signal+ fork: the launch can finish while WindowManager keeps the root
+        // window hidden (Screen Lock, or the app still inactive). A hidden window
+        // doesn't install its root view, so wait until this controller appears
+        // instead of asserting (which crashes debug builds on every such launch).
+        guard view.window != nil else {
+            Logger.info("No window yet; setting up tabs when the tab bar appears.")
+            isWaitingToSetUpTabs = true
+            return
+        }
+        isWaitingToSetUpTabs = false
 
         // We read directly from the database here, as the cache may not have been warmed by the time
         // this view is loaded (since it's the very first thing to load). Otherwise, there can be a
